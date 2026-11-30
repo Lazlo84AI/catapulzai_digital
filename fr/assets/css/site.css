@@ -1019,3 +1019,13 @@ a[href*="espace/"],li:has(>a[href*="espace/"]){display:none!important}
 /* 1b. Ligne tournante : toutes les phrases empilées dans la même cellule de grille, retour à la ligne autorisé ; la hauteur est celle de la phrase la plus longue. */
 .hero.v3 .hcol .rot.big{display:grid;height:auto}
 .hero.v3 .hcol .rot.big .ri{position:relative;grid-area:1/1;white-space:normal;top:auto;bottom:auto}
+/* 3. Indication de défilement plus visible : texte Washi plus grand, flèche Taiyō plus grande qui descend */
+.hint,.pcue .mono,.cue .mono{font-size:13px;letter-spacing:.12em;color:var(--washi)}
+.pcue{color:var(--washi)}
+.hint{border-color:var(--l3);padding:10px 14px}
+.hint .chev,.pcue .chev{width:12px;height:12px;border-right-width:2px;border-bottom-width:2px;margin:0 2px 5px}
+@media (prefers-reduced-motion:no-preference){.hint .chev,.pcue .chev{animation:chevd 1.4s ease-in-out infinite}}
+@keyframes chevd{0%,100%{transform:translateY(-4px) rotate(45deg);opacity:.45}50%{transform:translateY(4px) rotate(45deg);opacity:1}}
+/* 4. Bloc « Vous êtes bloqué » : la phrase et le paragraphe ont la même taille de caractères */
+.statement h2,.statement p{font-size:clamp(24px,2.8vw,44px)}
+.statement p{max-width:1180px;line-height:1.3}
