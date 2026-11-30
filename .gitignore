@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Paquet de développement V3 (maquettes, storyboard, brand, manques, prompts) : hors dépôt public
+CatapulZ_AI_site_V3/
