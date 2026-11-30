@@ -1010,3 +1010,12 @@ a[href*="espace/"],li:has(>a[href*="espace/"]){display:none!important}
 /* Agenda : la maquette d'agenda n'est pas branchée, seul le lien Cal.com reste */
 [data-consent] .consent.hidden{display:grid!important}
 [data-consent] .consented,[data-enable]{display:none!important}
+
+/* ---------- Corrections 1 (01/12/2026) ---------- */
+/* 1a. Hero de l'accueil : le hero grandit avec son contenu, qui commence toujours sous le menu (avant : contenu centré qui débordait sous le menu quand il était plus haut que la fenêtre). */
+.hero.v3:not(.mh){height:auto;min-height:max(100vh,760px)}
+.hero.v3:not(.mh) .copy{position:relative;inset:auto;min-height:max(100vh,760px);padding-top:calc(var(--nav) + 32px)}
+@media (max-width:620px){.hero.v3:not(.mh){min-height:max(100svh,640px)}.hero.v3:not(.mh) .copy{min-height:max(100svh,640px);padding-top:84px}}
+/* 1b. Ligne tournante : toutes les phrases empilées dans la même cellule de grille, retour à la ligne autorisé ; la hauteur est celle de la phrase la plus longue. */
+.hero.v3 .hcol .rot.big{display:grid;height:auto}
+.hero.v3 .hcol .rot.big .ri{position:relative;grid-area:1/1;white-space:normal;top:auto;bottom:auto}
