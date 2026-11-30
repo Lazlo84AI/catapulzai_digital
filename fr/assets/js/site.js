@@ -43,10 +43,10 @@ if(P){
  const phases=$$('.phase',P),dots=$$('.dots span',P),bigk=$('#bigk');
  const g=id=>$('#'+id,P);const proj=g('proj'),trail=g('trail'),ens=g('ens'),sun=g('sun'),glow=g('sunGlow'),armL=g('armL'),cw=g('cw'),aim=g('aim'),ret=g('reticle');
  const TL=trail.getTotalLength(),EL=2*Math.PI*130*.92;trail.style.strokeDasharray=TL;ens.style.strokeDasharray=`${EL} ${2*Math.PI*130}`;
- const K=phases.map((e,i)=>e.dataset.k||['狙','溜','放'][i]),NP=phases.length,PX=230,PY=330,LA=210,LC=80;
+ const TH=P.dataset.th?P.dataset.th.split(',').map(Number):null,K=phases.map((e,i)=>e.dataset.k||['狙','溜','放'][i]),NP=phases.length,PX=230,PY=330,LA=210,LC=80;
  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
  function setArm(deg){const r=deg*Math.PI/180,tx=PX+LA*Math.cos(r),ty=PY+LA*Math.sin(r);armL.setAttribute('x1',PX-LC*Math.cos(r));armL.setAttribute('y1',PY-LC*Math.sin(r));armL.setAttribute('x2',tx);armL.setAttribute('y2',ty);cw.setAttribute('x',PX-LC*Math.cos(r)-20);cw.setAttribute('y',PY-LC*Math.sin(r)-10);return[tx,ty]}
- function draw(p){const ph=NP===3?(p<.3?0:p<.62?1:2):Math.min(NP-1,Math.floor(p*NP*.999));phases.forEach((e,i)=>e.classList.toggle('on',i===ph));dots.forEach((e,i)=>e.classList.toggle('on',i<=ph));if(bigk&&bigk.textContent!==K[ph])bigk.textContent=K[ph];
+ function draw(p){const ph=TH?TH.filter(t=>p>=t).length:NP===3?(p<.3?0:p<.62?1:2):Math.min(NP-1,Math.floor(p*NP*.999));phases.forEach((e,i)=>e.classList.toggle('on',i===ph));dots.forEach((e,i)=>e.classList.toggle('on',i<=ph));if(bigk&&bigk.textContent!==K[ph])bigk.textContent=K[ph];
   const av=ease(cl(p/.26));aim.setAttribute('opacity',ph===0?av*.9:Math.max(0,.9-(p-.3)*6));ret.setAttribute('opacity',p<.86?av:0);
   let deg=100;if(p>=.3&&p<.62)deg=100+ease(cl((p-.3)/.28))*65;if(p>=.62)deg=165-ease(cl((p-.62)/.06))*215;const tip=setArm(deg);
   const fp=ease(cl((p-.66)/.22));if(p<.66){proj.setAttribute('cx',tip[0]);proj.setAttribute('cy',tip[1]);trail.style.strokeDashoffset=TL}else{const pt=trail.getPointAtLength(fp*TL);proj.setAttribute('cx',pt.x);proj.setAttribute('cy',pt.y);trail.style.strokeDashoffset=TL*(1-fp)}

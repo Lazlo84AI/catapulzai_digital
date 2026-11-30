@@ -1029,3 +1029,18 @@ a[href*="espace/"],li:has(>a[href*="espace/"]){display:none!important}
 /* 4. Bloc « Vous êtes bloqué » : la phrase et le paragraphe ont la même taille de caractères */
 .statement h2,.statement p{font-size:clamp(24px,2.8vw,44px)}
 .statement p{max-width:1180px;line-height:1.3}
+/* 8c. Méthode, origine : frise chronologique verticale (composant .steps sur une colonne) */
+.steps.vt{list-style:none;border-top:0;margin:0;padding:0}
+.steps.vt .step{position:relative;padding:0 0 28px 30px;border-left:1px solid var(--l3)}
+.steps.vt .step:last-child{padding-bottom:0}
+.steps.vt .step::before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--taiyo)}
+.steps.vt .step p{margin-top:6px;font-size:16.5px;line-height:1.6;color:var(--h2)}
+/* 8d. Méthode en quatre temps : section épinglée plus longue (seuils des phases dans data-th) ; mouvement réduit = affichage à plat, comme ?cap */
+@media (min-width:1001px){.principle[data-th]{height:520vh}}
+@media (prefers-reduced-motion:reduce){
+ .principle,.principle[data-th]{height:auto}
+ .principle .stage{position:relative;height:auto;padding:14vh 0 8vh}
+ .principle .ui{display:none}
+ .principle .phwrap,.principle.p4 .phwrap{height:auto}
+ .principle .phase{position:relative;opacity:1;transform:none;margin-bottom:30px}
+}
