@@ -1,5 +1,106 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/US",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/US/",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/us",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/us/",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/formationsystemeagentique",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/formationsystemeagentique/",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/formationsystemeagentique/questionnaire",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/formationsystemeagentique/questionnaire/",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/IAagenticsystemtraining",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/IAagenticsystemtraining/",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/IAagenticsystemtraining/apply",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecosystem/IAagenticsystemtraining/apply/",
+      "destination": "/fr/produits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/fondateur",
+      "destination": "/fr/wilfried-de-renty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/fondateur/",
+      "destination": "/fr/wilfried-de-renty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/fondateur/:path*",
+      "destination": "/fr/wilfried-de-renty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fondateur",
+      "destination": "/fr/wilfried-de-renty/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fondateur/",
+      "destination": "/fr/wilfried-de-renty/",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/assets/og/:file",
+      "destination": "/fr/assets/og/:file"
+    }
   ]
 }

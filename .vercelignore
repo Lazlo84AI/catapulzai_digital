@@ -1,0 +1,6 @@
+# Fichiers du dépôt à ne pas publier sur Vercel
+docs/
+CLAUDE.md
+README.md
+CatapulZ_AI_site_V3/
+node_modules/
