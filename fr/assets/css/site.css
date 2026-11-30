@@ -998,3 +998,10 @@ html.cap .personas{height:auto!important}
 .lban{position:fixed;left:0;right:0;top:var(--nav);z-index:60;text-align:center;padding:12px max(5vw,22px);background:var(--h9);border-bottom:1px solid var(--l2);font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--h2)}
 .rot.big .ri{transition:clip-path .9s var(--ink),opacity .25s}
 .rot.big .ri.on{transition:clip-path 1s var(--ink) .3s,opacity .2s .3s}
+
+/* ---------- Mise en ligne V3 (lot A) : fonctions non branchées masquées ----------
+   Formulaires de démonstration (aucun enregistrement), espace membre, assistant IA.
+   À retirer bloc par bloc quand chaque fonction est branchée (lots B, C, D). */
+form[data-demo],form[data-demo]~.legal-note,.nlrow,.box:has(>form[data-demo]){display:none!important}
+a[href*="espace/"],li:has(>a[href*="espace/"]){display:none!important}
+#openchat,#chat{display:none!important}
