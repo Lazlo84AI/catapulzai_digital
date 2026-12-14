@@ -196,3 +196,10 @@ $$('#drawer a').forEach(a=>a.addEventListener('click',closeDrawer));
  function sel(b){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on})}
  bs.forEach(function(b,i){b.addEventListener('click',function(){sel(b)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];sel(n);n.focus()}})});
  var h=(location.hash||'').slice(1);var t=bs.find(function(b){return b.id==='tb-'+h});if(t)sel(t)})})();
+
+/* ---------- Corrections 2 ---------- */
+/* 1. Liens vers rendez-vous/ : l'agenda Cal.com s'ouvre dans un nouvel onglet, le lien mène à la page rendez-vous dans l'onglet courant.
+   Clic simple seulement : Ctrl, Cmd, Maj + clic gardent leur comportement normal. */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');
+ if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(/\/rendez-vous\/(index\.html)?$/.test(a.pathname))window.open('https://cal.com/wilfried-de-renty-timeslots','_blank','noopener')});
