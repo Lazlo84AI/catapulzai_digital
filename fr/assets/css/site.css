@@ -1044,3 +1044,7 @@ a[href*="espace/"],li:has(>a[href*="espace/"]){display:none!important}
  .principle .phwrap,.principle.p4 .phwrap{height:auto}
  .principle .phase{position:relative;opacity:1;transform:none;margin-bottom:30px}
 }
+
+/* ---------- Corrections 2 ---------- */
+/* 3. Page rendez-vous : agenda Cal.com intégré */
+.calf{display:block;width:100%;height:640px;border:1px solid var(--l2);background:var(--h95)}
