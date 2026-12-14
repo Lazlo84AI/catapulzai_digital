@@ -1050,3 +1050,9 @@ a[href*="espace/"],li:has(>a[href*="espace/"]){display:none!important}
 .calf{display:block;width:100%;height:640px;border:1px solid var(--l2);background:var(--h95)}
 /* 5. Bloc final, tablette : voile existant renforcé, le texte et les boutons passent sur le soleil de la nouvelle image */
 @media (min-width:621px) and (max-width:1100px){.final::after{background:linear-gradient(90deg,var(--sumi) 0%,var(--sumi) 32%,color-mix(in srgb,var(--sumi) 80%,transparent) 55%,color-mix(in srgb,var(--sumi) 60%,transparent) 100%),linear-gradient(180deg,#0B0B0C99,transparent 40%,#0B0B0Cb3)}}
+
+/* ---------- Corrections 3 ---------- */
+/* Page Produits : liste des modules de GOALGOT, alignée sur la description */
+.prod .fns{max-width:640px;padding-left:0;padding-right:0;margin-bottom:28px}
+/* Accueil, Notre univers : cartes produits de même hauteur sur mobile aussi */
+@media (max-width:620px){.pgrid{grid-auto-rows:1fr}}
